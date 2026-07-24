@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "TaskCreated": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "Một task mới vừa được tạo. Hãy phân tích task information từ stdin và tạo event tương ứng trên Google Calendar của người dùng (dinhthaibao035@gmail.com). \n\nNếu task có deadline/date/time, dùng thông tin đó để set thời gian event. Nếu không có thời gian cụ thể, tạo all-day event.\n\nThêm reminder 15 phút trước event.\n\nTask information sẽ được cung cấp dưới dạng JSON trong stdin - hãy extract title, description, deadline nếu có.",
+            "timeout": 30,
+            "statusMessage": "Creating Google Calendar event..."
+          }
+        ]
+      }
+    ]
+  }
+}
